@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q '*.zip'
+      - run: sed -i 's/::setLevel/::changeVolume/; s/fun setLevel(/fun changeVolume(/' Glasmio-main/volume/src/main/java/com/volumeglass/VolumeService.kt
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '21' }
       - uses: android-actions/setup-android@v3
